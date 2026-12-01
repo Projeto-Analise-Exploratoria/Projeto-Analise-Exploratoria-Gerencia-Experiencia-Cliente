@@ -44,7 +44,7 @@ Essas três perguntas orientaram as etapas de tratamento, transformação e aná
 
 ## 🔗 Links do projeto
 
-** Streamlit:**
+**Streamlit:**
 
 
 **Repositório no GitHub:**
