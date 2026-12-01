@@ -1,39 +1,54 @@
 import pandas as pd
 import numpy as np
 
-def montar_base(pedidos, itens, produtos, avaliacoes, clientes):
-    aval = avaliacoes.copy()
-    aval['data_criacao_avaliacao'] = pd.to_datetime(aval['data_criacao_avaliacao'])
-    aval['marca_temporal_resposta_avaliacao'] = pd.to_datetime(aval['marca_temporal_resposta_avaliacao'])
+# [IA] Integração da versão revisada da Frente 2; utiliza a tabela unida da Frente 1.
+def montar_base(dados_unidos):
+    # [IA] Verificação e conferência - registro 1: adaptação da junção para a nova base da Frente 1.
+    dados = dados_unidos.copy()
 
-    # Conta as avaliações e mantém a mais recente de cada pedido.
-    quantidade = aval.groupby('id_pedido').size().rename('qtd_avaliacoes')
-    aval = (aval.sort_values(['data_criacao_avaliacao', 'marca_temporal_resposta_avaliacao', 'id_avaliacao'])
+    # Só pedidos avaliados entram na comparação de notas (1 a 5).
+    dados['nota_avaliacao'] = pd.to_numeric(dados['nota_avaliacao'], errors='coerce')
+    aval = dados.loc[dados['nota_avaliacao'].between(1, 5)].copy()
+    aval['data_criacao_avaliacao'] = pd.to_datetime(aval['data_criacao_avaliacao'], errors='coerce')
+    aval['marca_temporal_resposta_avaliacao'] = pd.to_datetime(
+        aval['marca_temporal_resposta_avaliacao'], errors='coerce'
+    )
+
+    # A mesma avaliação aparece repetida quando há mais de um item no pedido.
+    # Contamos avaliações distintas e mantemos a mais recente por pedido.
+    quantidade = aval.groupby('id_pedido')['id_avaliacao'].nunique().rename('qtd_avaliacoes')
+    aval = (aval.sort_values(['data_criacao_avaliacao', 'marca_temporal_resposta_avaliacao',
+                              'id_avaliacao'])
                 .drop_duplicates('id_pedido', keep='last'))
 
-    itens = itens.merge(produtos[['id_produto', 'nome_categoria_produto']], on='id_produto', how='left')
+    # A junção da Frente 1 pode repetir o mesmo item quando há várias avaliações.
+    # Tiramos essa repetição ANTES de somar valores ou contar itens.
+    itens = dados.drop_duplicates(['id_pedido', 'id_item_pedido']).copy()
 
-    # [IA] registro 1 - juntar os itens sem repetir o pedido
-    # Agrupa os itens antes do merge para não repetir os valores de preço e frete.
+    # Agrupa os itens para calcular a quantidade, os valores e o frete de cada pedido.
     totais = itens.groupby('id_pedido').agg(
         qtd_itens=('id_item_pedido', 'size'),
         qtd_vendedores=('id_vendedor', 'nunique'),
         valor_produtos=('preco', 'sum'),
         valor_frete=('valor_frete', 'sum')
     ).reset_index()
-
-    # Se tiver vários produtos, considera a categoria do item mais caro.
     categoria = (itens.sort_values('preco', ascending=False)
-                    .drop_duplicates('id_pedido')[['id_pedido', 'nome_categoria_produto']]
-                    .rename(columns={'nome_categoria_produto': 'categoria_produto'}))
-    totais = totais.merge(categoria, on='id_pedido', how='left')
+                     .drop_duplicates('id_pedido')[['id_pedido', 'nome_categoria_produto']]
+                     .rename(columns={'nome_categoria_produto': 'categoria_produto'}))
+    totais = totais.merge(categoria, on='id_pedido', how='left', validate='one_to_one')
 
-    # Junta avaliações, pedidos, valores e informações dos clientes.
-    base = aval.merge(pedidos, on='id_pedido', how='left')
-    base = base.merge(totais, on='id_pedido', how='left')
-    base = base.merge(clientes[['id_cliente', 'estado_cliente']], on='id_cliente', how='left')
-    base = base.merge(quantidade, on='id_pedido', how='left')
+    # Informações de pedidos e clientes já vieram juntas no novo CSV.
+    colunas_pedido = [
+        'id_pedido', 'nota_avaliacao', 'mensagem_comentario_avaliacao',
+        'status_pedido', 'marca_temporal_compra_pedido',
+        'data_entrega_pedido_transporadora', 'data_entrega_pedido_cliente',
+        'data_estimada_entrega_pedido', 'estado_cliente'
+    ]
+    base = aval[colunas_pedido].merge(totais, on='id_pedido', how='left', validate='one_to_one')
+    base = base.merge(quantidade, on='id_pedido', how='left', validate='one_to_one')
+    assert base['id_pedido'].is_unique
     return base
+
 
 def criar_atributos(base):
     df = base.copy()
