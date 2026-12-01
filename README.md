@@ -1,54 +1,65 @@
 
 # 📊 Análise Exploratória de Dados — Olist
 
-### Gerência de Experiência do Cliente
+### 🛒 Gerência de Experiência do Cliente
 
-Projeto desenvolvido na disciplina de **Ciência de Dados**, com foco na análise das avaliações dos consumidores da plataforma de comércio eletrônico Olist.
+Projeto desenvolvido na disciplina de **Ciência de Dados**, ministrada pela professora **Heloisa Guimarães**.
 
----
-
-## 📌 Informações do projeto
-
-| Informação | Descrição |
-|---|---|
-| **Disciplina** | Ciência de Dados |
-| **Professora** | Heloisa Guimarães |
-| **Base de dados** | Brazilian E-Commerce Public Dataset by Olist |
-| **Tema** | Gerência de Experiência do Cliente |
-| **Linguagem** | Python |
-| **Bibliotecas principais** | Pandas e NumPy |
-| **Visualização** | Streamlit |
-
-## 👥 Integrantes
-
-| Integrante | Responsabilidade |
-|---|---|
-| Alisson Araújo | Frente 1 — Limpeza e tratamento dos dados |
-| Ronald Guimarães | Frente 2 — Transformações e Feature Engineering |
-| Giovane Ferreira | Frente 3 — Pipeline e reprodutibilidade |
-| Artur Oliveira | Frente 4 — Visualização dos dados |
+O trabalho utiliza a base de dados da Olist para investigar fatores relacionados às avaliações dos consumidores, buscando compreender os motivos associados à insatisfação e identificar oportunidades de melhoria na experiência de compra.
 
 ---
 
-## 🎯 Sobre o projeto
+## 👥 Integrantes e divisão das frentes
 
-O projeto utiliza dados reais de comércio eletrônico da Olist para investigar fatores relacionados à experiência dos consumidores, especialmente aqueles associados às avaliações negativas.
-
-A proposta é compreender como aspectos como atrasos nas entregas, valores dos pedidos e características das compras podem estar relacionados à satisfação dos clientes.
-
-Para isso, o trabalho foi dividido em quatro frentes, contemplando desde a preparação inicial dos dados até a construção de uma aplicação para visualização dos resultados.
-
-### Perguntas que orientam a análise
-
-1. Quais diferenças existem entre os pedidos avaliados com notas 1 e 2 e aqueles que receberam nota 5?
-2. Até que ponto os atrasos nas entregas estão relacionados às avaliações negativas?
-3. Quais ações a empresa poderia priorizar para reduzir as avaliações ruins?
-
-A partir dessas questões, são realizadas etapas de limpeza, transformação, análise exploratória e visualização dos dados.
+| Integrante | Frente | Responsabilidade |
+|---|---|---|
+| Alisson Araújo | Frente 1 | Limpeza e tratamento dos dados |
+| Ronald Guimarães | Frente 2 | Transformações e Feature Engineering |
+| Giovane Ferreira | Frente 3 | Pipeline de pré-processamento e reprodutibilidade |
+| Artur Oliveira | Frente 4 | Painel em Streamlit e visualização dos resultados |
 
 ---
 
-## 🛠️ Etapas desenvolvidas
+## 🎯 Briefing recebido
+
+### Briefing 2 — Gerência de Experiência do Cliente
+
+O desafio apresentado à equipe foi investigar os fatores relacionados às avaliações negativas dos consumidores da Olist.
+
+O cliente relatou preocupação com a média das avaliações e com a dificuldade de identificar os motivos de insatisfação, principalmente nos casos em que o consumidor atribui uma nota baixa, mas não deixa comentários.
+
+A proposta do trabalho é analisar os dados disponíveis para compreender melhor esses problemas e apresentar informações que possam ajudar a empresa a definir prioridades para melhorar a experiência dos clientes.
+
+### ❓ Perguntas de negócio
+
+1. **O que diferencia os pedidos avaliados com nota 1 ou 2 dos pedidos avaliados com nota 5?**
+
+2. **O atraso na entrega explica as notas baixas? Em que medida?**
+
+3. **Que ação a empresa deveria priorizar para reduzir as avaliações negativas?**
+
+Essas três perguntas orientaram as etapas de tratamento, transformação e análise exploratória dos dados.
+
+---
+
+## 🔗 Links do projeto
+
+** Streamlit:**
+
+
+**Repositório no GitHub:**
+
+[Projeto — Análise Exploratória de Dados da Olist](https://github.com/Projeto-Analise-Exploratoria/Projeto-Analise-Exploratoria-Gerencia-Experiencia-Cliente)
+
+**Base de dados utilizada:**
+
+[Brazilian E-Commerce Public Dataset by Olist — Kaggle](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce/data)
+
+---
+
+## 🛠️ Processo de tratamento dos dados
+
+O desenvolvimento foi dividido em quatro frentes, contemplando a preparação inicial das bases, as transformações necessárias para a análise, a integração do processamento e a visualização dos resultados.
 
 ### 🧹 Frente 1 — Limpeza e tratamento dos dados
 
@@ -102,27 +113,81 @@ Também foram implementados testes de validação e reprodutibilidade, utilizand
 - `Frente1/limpeza_pipeline.py`
 - `Frente2/transformacoes_pipeline.py`
 
+### 📈 Frente 4 — Painel em Streamlit
+
+A Frente 4 é responsável pelo desenvolvimento do painel interativo em Streamlit, utilizando a tabela analítica final produzida nas etapas anteriores.
+
+O objetivo da aplicação é facilitar a exploração dos resultados por meio de indicadores, gráficos e filtros interativos, permitindo analisar os fatores relacionados às avaliações dos consumidores.
+
+O painel foi planejado para apresentar visualizações relacionadas às três perguntas do briefing: comparação entre avaliações, relação entre atrasos e notas e identificação de prioridades para melhorar a experiência do cliente.
+
+A utilização do Streamlit permite apresentar os resultados de maneira mais acessível, facilitando a interpretação das informações por usuários que não possuem conhecimento técnico em programação.
+
+**Link da aplicação:** ( )
+
 ---
 
-### 📈 Frente 4 — Visualização dos dados
+## ⚠️ Principais desafios encontrados
 
-A Frente 4 será responsável pela construção de uma aplicação interativa utilizando Streamlit, com o objetivo de apresentar os resultados da análise exploratória de maneira clara e acessível.
+### 1. Integração das bases de dados
+Foi necessário reunir as cinco tabelas da Olist, relacionando corretamente pedidos, produtos, avaliações e clientes.
 
-A aplicação deve permitir a visualização de indicadores e gráficos relacionados às avaliações dos consumidores, aos prazos de entrega e às características dos pedidos, além de oferecer filtros para explorar os dados.
+### 2. Registros duplicados
+As junções geraram repetições de alguns pedidos. Para evitar erros nos cálculos, utilizamos métodos de agrupamento e remoção de duplicações.
 
+### 3. Valores ausentes e datas inconsistentes
+Alguns campos apresentavam informações ausentes ou datas incoerentes, exigindo tratamentos para manter a qualidade dos dados.
+
+### 4. Criação de novos atributos
+Foi necessário calcular informações como tempo de entrega, atrasos e proporção do frete para responder às perguntas do briefing.
+
+### 5. Integração do pipeline
+O desafio final foi reunir os tratamentos das Frentes 1 e 2 em um processo automatizado, capaz de gerar a tabela analítica a partir dos arquivos originais.
 
 ---
 
-##  Fluxo dos dados
+## 📊 Resultados da análise exploratória
 
-| Etapa | Entrada | Resultado |
-|---|---|---|
-| **Frente 1** | Cinco bases originais da Olist | `Dataframe_Unido.csv` |
-| **Frente 2** | Base unificada da Frente 1 | Tabela analítica e seleção de atributos |
-| **Frente 3** | Cinco bases originais | Pipeline reproduzível e tabela analítica final |
-| **Frente 4** | Tabela analítica final | Painel interativo em Streamlit |
+A tabela analítica gerada contém **97.917 pedidos avaliados e 36 colunas**, organizados de maneira que cada pedido apareça uma única vez.
 
-As Frentes 1 e 2 também disponibilizam funções auxiliares utilizadas pela Frente 3, permitindo reproduzir o processamento a partir dos arquivos originais.
+Para investigar os fatores relacionados às avaliações dos consumidores, foram criados indicadores de atraso, duração das entregas, valores dos pedidos e características dos comentários.
+
+Também foi realizada uma análise de correlação entre os atributos numéricos e as notas de avaliação.
+
+### Correlações observadas
+
+| Atributo | Correlação com a nota |
+|---|---:|
+| Entrega antes do prazo | +0,428 |
+| Indicador de atraso na entrega | -0,392 |
+| Tamanho do comentário | -0,384 |
+| Entrega atrasada | -0,364 |
+| Tempo total de entrega | -0,334 |
+| Tempo de transporte | -0,301 |
+| Valor do frete | -0,088 |
+| Valor dos produtos | -0,039 |
+
+Os valores foram obtidos do arquivo `selecao_atributos_frente2.csv`.
+
+As correlações positivas indicam que valores maiores de determinado atributo tendem a estar associados a avaliações mais altas. Já as negativas indicam uma tendência de associação com avaliações menores.
+
+Esses resultados ajudam a identificar padrões, mas não comprovam, isoladamente, uma relação de causa e efeito.
+
+---
+
+## 💡 Principais conclusões
+
+### 1. Diferenças entre avaliações negativas e positivas
+
+Os fatores relacionados à entrega apresentaram maior associação com as notas dos clientes do que os valores dos produtos e do frete. Entregas antecipadas tiveram correlação positiva com as avaliações (+0,428), enquanto o tempo de entrega apresentou correlação negativa (-0,334).
+
+### 2. Relação entre atrasos e avaliações negativas
+
+O atraso na entrega apresentou correlação negativa de -0,392 com as notas, indicando que pedidos atrasados tendem a receber avaliações menores. Apesar disso, outros fatores também podem influenciar a satisfação dos consumidores.
+
+### 3. Ação prioritária para reduzir avaliações negativas
+
+Os resultados apontam que reduzir os atrasos nas entregas é uma prioridade a ser considerada pela empresa. Melhorar o acompanhamento dos prazos e a comunicação com os clientes pode contribuir para uma experiência de compra mais satisfatória.
 
 ---
 
@@ -132,18 +197,17 @@ As Frentes 1 e 2 também disponibilizam funções auxiliares utilizadas pela Fre
 |---|---|
 | `Frente1/` | Notebook de limpeza, base unificada e funções auxiliares |
 | `Frente2/` | Notebook de transformação, tabela analítica, seleção de atributos e dicionário de colunas |
-| `Frente 3/` | Notebook do pipeline e tabela analítica final |
-| `Frente4/` | Aplicação Streamlit (a ser publicada) |
+| `Frente 3/` | Pipeline de pré-processamento e tabela analítica final |
+| `Frente4/` | Aplicação em Streamlit |
 | `base_de_dados_originais/` | Cinco arquivos CSV originais da Olist |
 | `dicionario_de_dados.pdf` | Dicionário de dados da tabela analítica |
-| `relatorio_final.pdf` | Relatório final do projeto (a ser produzido) |
-| `uso_de_ia.md` | Registro da utilização de ferramentas de IA |
+| `relatorio_final.pdf` | Relatório final da análise exploratória |
+| `uso_de_ia.md` | Registro da utilização de ferramentas de Inteligência Artificial |
 | `README.md` | Documentação geral do projeto |
-
 
 ---
 
-##  Bases de dados utilizadas
+## 🗂️ Bases de dados utilizadas
 
 O projeto utiliza o conjunto **Brazilian E-Commerce Public Dataset by Olist**, disponibilizado publicamente no Kaggle.
 
@@ -152,7 +216,7 @@ Foram utilizadas cinco tabelas:
 | Arquivo | Informações |
 |---|---|
 | `olist_orders_dataset.csv` | Pedidos e datas das entregas |
-| `olist_order_items_dataset.csv` | Produtos, preços e fretes dos pedidos |
+| `olist_order_items_dataset.csv` | Itens, preços e valores de frete |
 | `olist_products_dataset.csv` | Características dos produtos |
 | `olist_order_reviews_dataset.csv` | Notas e comentários dos consumidores |
 | `olist_customers_dataset.csv` | Informações dos clientes |
@@ -161,27 +225,27 @@ Foram utilizadas cinco tabelas:
 
 ---
 
-##  Tecnologias utilizadas
+## 🧰 Tecnologias utilizadas
 
 | Tecnologia | Utilização |
 |---|---|
-| **Python** | Desenvolvimento do processamento dos dados |
-| **Pandas** | Leitura, limpeza, junção, agrupamento e transformação das tabelas |
+| **Python** | Desenvolvimento das etapas de processamento |
+| **Pandas** | Leitura, limpeza, agrupamento, junção e transformação dos dados |
 | **NumPy** | Operações numéricas e criação de indicadores |
-| **Jupyter Notebook** | Organização e execução das etapas do projeto |
-| **Git e GitHub** | Versionamento e armazenamento dos arquivos |
-| **Streamlit** | Desenvolvimento do painel interativo da Frente 4 |
+| **Jupyter Notebook** | Organização e execução dos códigos |
+| **Git e GitHub** | Versionamento e compartilhamento dos arquivos |
+| **Streamlit** | Desenvolvimento do painel interativo |
 
 ---
 
 
 ## 📚 Documentação
 
-Os notebooks, códigos, bases e arquivos gerados estão organizados nas respectivas pastas de cada frente.
+Os notebooks, códigos e arquivos gerados estão organizados nas pastas de cada frente.
 
-O projeto também disponibiliza o documento [`dicionario_de_dados.pdf`](dicionario_de_dados.pdf), que apresenta as colunas da tabela analítica, seus tipos, origens, descrições e tratamentos aplicados.
+O documento [`dicionario_de_dados.pdf`](dicionario_de_dados.pdf) apresenta as colunas da tabela analítica, seus tipos, origens, descrições e tratamentos aplicados.
 
-O **relatório final** está disponível no arquivo `relatorio_final.pdf`, reunindo os procedimentos realizados, os resultados da análise exploratória e as conclusões do projeto.
+O relatório final do projeto é identificado como `relatorio_final.pdf` e reúne a descrição do desenvolvimento, os procedimentos técnicos, a análise exploratória e as conclusões do trabalho.
 
 ---
 
