@@ -1,7 +1,7 @@
 
 # 📊 Análise Exploratória de Dados — Olist
 
-### 🛒 Gerência de Experiência do Cliente
+### Gerência de Experiência do Cliente
 
 Projeto desenvolvido na disciplina de **Ciência de Dados**, com foco na análise das avaliações dos consumidores da plataforma de comércio eletrônico Olist.
 
@@ -113,7 +113,7 @@ A aplicação deve permitir a visualização de indicadores e gráficos relacion
 
 ---
 
-## 🔗 Fluxo dos dados
+##  Fluxo dos dados
 
 | Etapa | Entrada | Resultado |
 |---|---|---|
@@ -143,7 +143,7 @@ As Frentes 1 e 2 também disponibilizam funções auxiliares utilizadas pela Fre
 
 ---
 
-## 🗂️ Bases de dados utilizadas
+##  Bases de dados utilizadas
 
 O projeto utiliza o conjunto **Brazilian E-Commerce Public Dataset by Olist**, disponibilizado publicamente no Kaggle.
 
@@ -161,7 +161,7 @@ Foram utilizadas cinco tabelas:
 
 ---
 
-## 🧰 Tecnologias utilizadas
+##  Tecnologias utilizadas
 
 | Tecnologia | Utilização |
 |---|---|
