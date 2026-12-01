@@ -31,15 +31,21 @@ def limpar_itens(df):
     return dados
 
 
+# [IA] Ajuste de integração: reflete o preenchimento da Frente 1 revisada.
 def limpar_produtos(df):
     dados = df.copy()
     dados.columns = ['id_produto', 'nome_categoria_produto', 'comprimento_nome_produto',
                     'comprimento_descricao_produto', 'qtd_fotos_produto',
                     'peso_produto_g', 'comprimento_produto_cm', 'altura_produto_cm',
                     'largura_produto_cm']
-    dados = dados.dropna(subset=['id_produto'])
+    dados['nome_categoria_produto'] = dados['nome_categoria_produto'].fillna('Não classificado')
+    for coluna in ['comprimento_nome_produto', 'comprimento_descricao_produto',
+                   'peso_produto_g', 'comprimento_produto_cm',
+                   'altura_produto_cm', 'largura_produto_cm']:
+        dados[coluna] = dados[coluna].fillna(dados[coluna].median())
+    dados['qtd_fotos_produto'] = dados['qtd_fotos_produto'].fillna(0)
     for coluna in ['comprimento_nome_produto', 'comprimento_descricao_produto', 'qtd_fotos_produto']:
-        dados[coluna] = dados[coluna].astype('Int64')
+        dados[coluna] = dados[coluna].astype(int)
     return dados
 
 
