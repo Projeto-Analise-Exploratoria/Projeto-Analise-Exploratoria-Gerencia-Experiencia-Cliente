@@ -40,7 +40,21 @@ Foram realizadas a junção das tabelas, criação de novos atributos, codifica�
 - `selecao_atributos_frente2.csv`
 - `dicionario_colunas_frente2.csv`
 
-###  Frente 3
+### Frente 3 — Pipeline de Pré-processamento e Reprodutibilidade
+
+Foi desenvolvido um pipeline para integrar os tratamentos realizados nas Frentes 1 e 2, permitindo executar as etapas de limpeza, junção das tabelas, criação de atributos e transformações de forma automatizada.
+
+A função principal `preprocessar()` recebe os cinco conjuntos de dados originais da Olist e retorna uma tabela analítica preparada para análise.
+
+Também foram implementados testes de validação e reprodutibilidade, utilizando a base completa e uma amostra de 100 pedidos, para verificar a consistência dos resultados e a ausência de pedidos duplicados.
+
+**Arquivos:**
+- `pipeline.ipynb`
+- `tabela_analitica_final.csv`
+
+**Arquivos auxiliares utilizados:**
+- `Frente1/limpeza_pipeline.py`
+- `Frente2/transformacoes_pipeline.py`
 __________________________
 
 ###  Frente 4
