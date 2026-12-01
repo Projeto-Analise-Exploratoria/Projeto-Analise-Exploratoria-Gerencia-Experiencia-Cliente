@@ -17,7 +17,7 @@ Projeto desenvolvido na disciplina de **Ciência de Dados**, com foco na anális
 | **Tema** | Gerência de Experiência do Cliente |
 | **Linguagem** | Python |
 | **Bibliotecas principais** | Pandas e NumPy |
-| **Visualização** | Streamlit (Frente 4) |
+| **Visualização** | Streamlit |
 
 ## 👥 Integrantes
 
