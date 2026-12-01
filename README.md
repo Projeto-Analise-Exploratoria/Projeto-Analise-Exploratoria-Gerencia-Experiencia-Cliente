@@ -342,8 +342,6 @@ A aplicação pode ser acessada publicamente pelo link:
 
 **[Acessar o painel da Olist no Streamlit](https://olist-experiencia-cliente-2026.streamlit.app/)**
 
-O relatório final em PDF será disponibilizado no repositório após sua finalização.
-
 ---
 
 **Projeto acadêmico — Ciência de Dados**
