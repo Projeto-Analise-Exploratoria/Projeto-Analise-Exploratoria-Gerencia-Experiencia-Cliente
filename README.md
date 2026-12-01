@@ -291,10 +291,9 @@ O painel interativo também permite investigar categorias, estados e situações
 | `Frente4/` | Aplicação em Streamlit, páginas, dependências e tabela analítica |
 | `base_de_dados_originais/` | Cinco arquivos CSV originais da Olist |
 | `dicionario_de_dados.pdf` | Dicionário de dados da tabela analítica |
+| `relatorio_final.pdf` | Relatório explicativo de toda análise realiada |
 | `uso_de_ia.md` | Registro da utilização de ferramentas de Inteligência Artificial |
 | `README.md` | Documentação geral do projeto |
-
-O relatório final em PDF será acrescentado à documentação do repositório.
 
 ---
 
